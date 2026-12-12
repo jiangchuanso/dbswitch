@@ -11,6 +11,10 @@
 
   <artifactId>dbswitch-product-kingbase</artifactId>
 
+  <properties>
+    <maven.test.skip>false</maven.test.skip>
+  </properties>
+
   <dependencies>
 
     <dependency>
@@ -29,6 +33,13 @@
       <groupId>org.dromara.dbswitch</groupId>
       <artifactId>dbswitch-product-postgresql</artifactId>
       <version>${project.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
     </dependency>
 
   </dependencies>
