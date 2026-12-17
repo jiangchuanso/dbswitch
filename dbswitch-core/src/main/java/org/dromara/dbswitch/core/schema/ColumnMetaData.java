@@ -95,6 +95,7 @@ public class ColumnMetaData {
   protected int type;
   protected String remarks;
   protected String defaultValue;
+  protected String typeName;
 
   /**
    * Constructor function
@@ -111,6 +112,33 @@ public class ColumnMetaData {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public String getTypeName() {
+    return typeName;
+  }
+
+  public void setTypeName(String typeName) {
+    this.typeName = typeName;
+  }
+
+  /**
+   * Returns the PostgreSQL JSON type name preserved from the source column.
+   *
+   * @return {@code JSON} or {@code JSONB}, or {@code null} for other source types
+   */
+  public String getJsonTypeName() {
+    if (null == typeName) {
+      return null;
+    }
+    String normalized = typeName.trim();
+    if ("json".equalsIgnoreCase(normalized)) {
+      return "JSON";
+    }
+    if ("jsonb".equalsIgnoreCase(normalized)) {
+      return "JSONB";
+    }
+    return null;
   }
 
   public int getLength() {
@@ -485,6 +513,7 @@ public class ColumnMetaData {
     this.type = valtype;
     this.remarks = desc.getRemarks();
     this.defaultValue = desc.getDefaultValue();
+    this.typeName = desc.getFieldTypeName();
   }
 
 }

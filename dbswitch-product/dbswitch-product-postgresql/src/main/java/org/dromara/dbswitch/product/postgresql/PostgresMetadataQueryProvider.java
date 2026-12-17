@@ -156,6 +156,7 @@ public class PostgresMetadataQueryProvider extends AbstractMetadataProvider {
     int length = v.getLength();
     int precision = v.getPrecision();
     int type = v.getType();
+    String jsonType = v.getJsonTypeName();
 
     String retval = " \"" + fieldname + "\"   ";
 
@@ -225,7 +226,10 @@ public class PostgresMetadataQueryProvider extends AbstractMetadataProvider {
         }
         break;
       case ColumnMetaData.TYPE_STRING:
-        if (length < 1 || length >= Constants.CLOB_LENGTH) {
+        if (null != jsonType) {
+          // Preserve JSON/JSONB columns from the source instead of degrading them to TEXT.
+          retval += jsonType;
+        } else if (length < 1 || length >= Constants.CLOB_LENGTH) {
           retval += "TEXT";
         } else {
           if (null != pks && !pks.isEmpty() && pks.contains(fieldname)) {
@@ -234,7 +238,7 @@ public class PostgresMetadataQueryProvider extends AbstractMetadataProvider {
             retval += "VARCHAR(" + length + ")";
           }
         }
-        if (v.isHaveDefault()) {
+        if (null == jsonType && v.isHaveDefault()) {
           retval += " DEFAULT " + "'" + v.getDefaultValue() + "'";
         }
         break;
